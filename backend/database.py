@@ -3,11 +3,25 @@ import json
 import os
 from datetime import datetime
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "data", "alphanode.db")
+# Serverless writable database fallback
+DEFAULT_DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+try:
+    os.makedirs(DEFAULT_DATA_DIR, exist_ok=True)
+    DB_PATH = os.path.join(DEFAULT_DATA_DIR, "alphanode.db")
+except (OSError, PermissionError):
+    DB_PATH = os.path.join("/tmp", "alphanode.db")
+
+def get_db_path():
+    try:
+        os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+        return DB_PATH
+    except (OSError, PermissionError):
+        return os.path.join("/tmp", "alphanode.db")
 
 def init_db():
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+    db_file = get_db_path()
+    conn = sqlite3.connect(db_file)
+
     cursor = conn.cursor()
 
     # Users Table
@@ -90,6 +104,7 @@ def init_db():
     conn.close()
 
 def get_db_connection():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(get_db_path())
     conn.row_factory = sqlite3.Row
     return conn
+

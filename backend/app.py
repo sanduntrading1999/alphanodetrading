@@ -1,24 +1,39 @@
 import os
+import sys
 import sqlite3
 import shutil
 import uuid
 from typing import Optional
 from datetime import datetime
+
+# Ensure current directory is on sys.path for serverless environments
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+if CURRENT_DIR not in sys.path:
+    sys.path.insert(0, CURRENT_DIR)
+
 from fastapi import FastAPI, HTTPException, Depends, Header, Request, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
-from database import init_db, get_db_connection
-from auth import create_access_token, decode_access_token, verify_google_id_token, generate_license_key
+try:
+    from database import init_db, get_db_connection
+    from auth import create_access_token, decode_access_token, verify_google_id_token, generate_license_key
+except ImportError:
+    from backend.database import init_db, get_db_connection
+    from backend.auth import create_access_token, decode_access_token, verify_google_id_token, generate_license_key
 
 # Initialize Database
-init_db()
+try:
+    init_db()
+except Exception as e:
+    print(f"DB Init Warning: {e}")
 
 # Uploads directory for payment slips
-UPLOADS_DIR = os.path.join(os.path.dirname(__file__), "uploads")
+UPLOADS_DIR = os.path.join(CURRENT_DIR, "uploads")
 os.makedirs(UPLOADS_DIR, exist_ok=True)
+
 
 app = FastAPI(
     title="ALPHA NODE TRADING API",
@@ -477,12 +492,16 @@ def reject_order(order_id: int, req: Optional[ApprovalRequest] = None):
 # ----------------- STATIC ASSETS & FRONTEND -----------------
 
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
+if not os.path.exists(FRONTEND_DIR):
+    FRONTEND_DIR = os.path.join(os.getcwd(), "frontend")
 
 # Mount uploads directory for viewing payment slip previews in admin panel
-app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
+if os.path.exists(UPLOADS_DIR):
+    app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 
 if os.path.exists(FRONTEND_DIR):
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+
 
     @app.get("/")
     def serve_frontend():
