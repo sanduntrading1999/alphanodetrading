@@ -3,20 +3,28 @@ import json
 import os
 from datetime import datetime
 
+import tempfile
+
 # Serverless writable database fallback
-DEFAULT_DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
-try:
-    os.makedirs(DEFAULT_DATA_DIR, exist_ok=True)
-    DB_PATH = os.path.join(DEFAULT_DATA_DIR, "alphanode.db")
-except (OSError, PermissionError):
-    DB_PATH = os.path.join("/tmp", "alphanode.db")
+TEMP_DB = os.path.join(tempfile.gettempdir(), "alphanode.db")
+if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    DB_PATH = TEMP_DB
+else:
+    DEFAULT_DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+    try:
+        os.makedirs(DEFAULT_DATA_DIR, exist_ok=True)
+        DB_PATH = os.path.join(DEFAULT_DATA_DIR, "alphanode.db")
+    except Exception:
+        DB_PATH = TEMP_DB
 
 def get_db_path():
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        return TEMP_DB
     try:
         os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
         return DB_PATH
-    except (OSError, PermissionError):
-        return os.path.join("/tmp", "alphanode.db")
+    except Exception:
+        return TEMP_DB
 
 def init_db():
     db_file = get_db_path()

@@ -30,9 +30,21 @@ try:
 except Exception as e:
     print(f"DB Init Warning: {e}")
 
+import tempfile
+
 # Uploads directory for payment slips
-UPLOADS_DIR = os.path.join(CURRENT_DIR, "uploads")
-os.makedirs(UPLOADS_DIR, exist_ok=True)
+if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    UPLOADS_DIR = os.path.join(tempfile.gettempdir(), "uploads")
+else:
+    UPLOADS_DIR = os.path.join(CURRENT_DIR, "uploads")
+try:
+    os.makedirs(UPLOADS_DIR, exist_ok=True)
+except Exception:
+    UPLOADS_DIR = os.path.join(tempfile.gettempdir(), "uploads")
+    try:
+        os.makedirs(UPLOADS_DIR, exist_ok=True)
+    except Exception:
+        pass
 
 
 app = FastAPI(
