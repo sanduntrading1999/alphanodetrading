@@ -14,7 +14,7 @@ if CURRENT_DIR not in sys.path:
 from fastapi import FastAPI, HTTPException, Depends, Header, Request, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from pydantic import BaseModel
 
 try:
@@ -502,21 +502,31 @@ if os.path.exists(UPLOADS_DIR):
 if os.path.exists(FRONTEND_DIR):
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
+@app.get("/")
+def serve_frontend():
+    for candidate in [
+        os.path.join(FRONTEND_DIR, "index.html"),
+        os.path.join(os.getcwd(), "frontend", "index.html"),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "index.html")
+    ]:
+        if os.path.exists(candidate):
+            with open(candidate, "r", encoding="utf-8") as f:
+                return HTMLResponse(content=f.read())
+    return HTMLResponse("<h1>ALPHA NODE TRADING</h1><p>Website is loading...</p>")
 
-    @app.get("/")
-    def serve_frontend():
-        index_file = os.path.join(FRONTEND_DIR, "index.html")
-        if os.path.exists(index_file):
-            return FileResponse(index_file, headers={"Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache", "Expires": "0"})
-        return {"error": "index.html not found"}
+@app.get("/{full_path:path}")
+def serve_static_pages(full_path: str):
+    requested_file = os.path.join(FRONTEND_DIR, full_path)
+    if os.path.isfile(requested_file):
+        return FileResponse(requested_file, headers={"Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache", "Expires": "0"})
+    for candidate in [
+        os.path.join(FRONTEND_DIR, "index.html"),
+        os.path.join(os.getcwd(), "frontend", "index.html"),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "index.html")
+    ]:
+        if os.path.exists(candidate):
+            with open(candidate, "r", encoding="utf-8") as f:
+                return HTMLResponse(content=f.read())
+    return HTMLResponse("<h1>ALPHA NODE TRADING</h1><p>Page not found</p>")
 
-    @app.get("/{full_path:path}")
-    def serve_static_pages(full_path: str):
-        requested_file = os.path.join(FRONTEND_DIR, full_path)
-        if os.path.isfile(requested_file):
-            return FileResponse(requested_file, headers={"Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache", "Expires": "0"})
-        index_file = os.path.join(FRONTEND_DIR, "index.html")
-        if os.path.exists(index_file):
-            return FileResponse(index_file, headers={"Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache", "Expires": "0"})
-        return {"error": "Page not found"}
 
