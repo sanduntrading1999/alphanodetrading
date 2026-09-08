@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALPHA NODE TRADING | Flagship TradingView Indicators & Institutional SMC Suite</title>
+  
+  <!-- Google Fonts Preconnect & LuxAlgo Typography (Sora, Plus Jakarta Sans, Inter, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            display: ['"Sora"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            brand: {
+              dark: '#050811',
+              card: 'rgba(15, 23, 42, 0.75)',
+              emerald: '#00f59b',
+              cyan: '#00d2ff',
+              purple: '#8b5cf6',
+              rose: '#ff3b57',
+              trustpilot: '#00b67a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Identity Services (GIS) for Google Sign-In -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="/static/logo.jpeg" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/static/css/styles.css?v=2.2" />
+</head>
+
+
+<body class="bg-[#050811] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- Glow Elements -->
+  <div class="radial-glow-top"></div>
+
+  <!-- Live Market Ticker (XAUUSD, NAS100, US30, EURUSD) -->
+  <div class="ticker-wrap border-b border-slate-800/80 sticky top-0 z-50 bg-[#050811]/95 backdrop-blur-md">
+    <div class="ticker-content font-mono font-bold text-xs flex items-center">
+      <span class="flex items-center gap-2 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        ALPHA NODE TRADING NETWORK ACTIVE
+      </span>
+      <span class="text-slate-400">GOLD / XAUUSD: <span id="ticker-gold" class="text-amber-400 font-bold">$2,518.40</span></span>
+      <span class="text-slate-400">NASDAQ 100 / NAS100: <span id="ticker-nas100" class="text-cyan-400 font-bold">19,840.50</span></span>
+      <span class="text-slate-400">US30 (DOW JONES): <span id="ticker-us30" class="text-emerald-400 font-bold">41,280.0</span></span>
+      <span class="text-slate-400">EUR/USD: <span id="ticker-eurusd" class="text-purple-400 font-bold">1.0892</span></span>
+      <span class="text-slate-400">INDICATORS: <span class="text-emerald-300 font-semibold">ALPHA NODE ORDERFLOW &amp; SNIPER ENTRY ACTIVE</span></span>
+      <span class="text-emerald-400 flex items-center gap-1">
+        <span class="trustpilot-star-box text-[10px] w-3.5 h-3.5">★</span> Trustpilot 4.9/5 Excellent (280+ Reviews)
+      </span>
+      <!-- Repeated for seamless loop -->
+      <span class="flex items-center gap-2 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        ALPHA NODE TRADING NETWORK ACTIVE
+      </span>
+      <span class="text-slate-400">GOLD / XAUUSD: <span class="text-amber-400 font-bold">$2,518.40</span></span>
+      <span class="text-slate-400">NASDAQ 100 / NAS100: <span class="text-cyan-400 font-bold">19,840.50</span></span>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 relative z-40">
+    <nav class="glass-panel px-6 py-3.5 flex items-center justify-between rounded-2xl border border-white/10">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="/static/logo.jpeg" alt="Alpha Node Trading Logo" class="w-11 h-11 rounded-xl object-cover border-2 border-emerald-400/50 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform" />
+        <div>
+          <span class="text-lg font-black tracking-wider text-white uppercase font-mono block">ALPHA NODE</span>
+          <span class="text-[10px] text-emerald-400 font-bold tracking-widest uppercase block -mt-1">Trading Systems</span>
+        </div>
+      </a>
+
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#home" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="#indicators" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+          Indicators
+          <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded font-mono font-bold">2 ALGORITHMS</span>
+        </a>
+        <a href="#reviews" class="hover:text-emerald-400 transition-colors flex items-center gap-1 text-[#00b67a]">
+          <span>Reviews</span>
+          <span class="text-xs">★ 4.9</span>
+        </a>
+        <a href="#about" class="hover:text-emerald-400 transition-colors">About Us</a>
+        <a href="#services" class="hover:text-emerald-400 transition-colors">Services</a>
+        <a href="#consultation-booking" class="hover:text-emerald-400 transition-colors text-cyan-400">Book Consultation</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+      </div>
+
+      <!-- Auth & Action CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <div id="nav-auth-btn">
+          <button onclick="openLoginModal()" class="btn-primary text-xs py-2.5 px-4 flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+            </svg>
+            <span>Sign In with Google</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-panel mt-3 p-6 rounded-2xl border border-white/10 space-y-4">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+        <span class="text-xs font-mono uppercase text-emerald-400 font-bold">Alpha Navigation</span>
+        <button id="mobile-menu-close" class="text-slate-400 text-sm">✕ Close</button>
+      </div>
+      <a href="#home" class="block py-1 text-slate-200 hover:text-emerald-400">Home</a>
+      <a href="#indicators" class="block py-1 text-slate-200 hover:text-emerald-400 font-bold text-emerald-400">⚡ Indicators (OrderFlow &amp; Sniper)</a>
+      <a href="#reviews" class="block py-1 text-[#00b67a] font-bold">★ Trustpilot Reviews (4.9/5)</a>
+      <a href="#about" class="block py-1 text-slate-200 hover:text-emerald-400">About Us</a>
+      <a href="#services" class="block py-1 text-slate-200 hover:text-emerald-400">Services</a>
+      <a href="#consultation-booking" class="block py-1 text-cyan-400 font-bold">Book 1-on-1 Consultation</a>
+      <a href="#contact" class="block py-1 text-slate-200 hover:text-emerald-400">Contact Us</a>
+      <div id="mobile-nav-auth-btn"></div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 relative">
+    <div class="text-center max-w-4xl mx-auto">
+      
+      <!-- Top Badge with Trustpilot integration -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono font-bold text-emerald-400 shadow-lg shadow-emerald-950/50">
+          <span class="pulse-dot"></span>
+          <span>NEXT-GEN INSTITUTIONAL ALGORITHMIC SUITE</span>
+        </div>
+        
+        <!-- Trustpilot Header Pill -->
+        <a href="#reviews" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0d2218] border border-[#00b67a]/40 text-xs font-bold text-slate-100 hover:border-[#00b67a] transition-all">
+          <span class="text-[#00b67a] font-black">★ Trustpilot</span>
+          <span class="flex items-center gap-0.5 text-xs text-amber-300">
+            <span class="trustpilot-star-box w-4 h-4 text-[10px]">★</span>
+            <span class="trustpilot-star-box w-4 h-4 text-[10px]">★</span>
+            <span class="trustpilot-star-box w-4 h-4 text-[10px]">★</span>
+            <span class="trustpilot-star-box w-4 h-4 text-[10px]">★</span>
+            <span class="trustpilot-star-box w-4 h-4 text-[10px]">★</span>
+          </span>
+          <span class="text-emerald-400 font-mono text-[11px]">4.9 (280+ Reviews)</span>
+        </a>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 uppercase">
+        TRADE WITH <span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">INSTITUTIONAL</span> PRECISION
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Equip your TradingView charts with <strong class="text-white">ALPHA NODE TRADING ORDERFLOW</strong> and <strong class="text-white">ALPHA NODE TRADING SNIPER ENTRY</strong>. Optimized for <span class="text-amber-300 font-semibold">GOLD (XAUUSD)</span>, <span class="text-cyan-300 font-semibold">NASDAQ (NAS100)</span>, and US Indices. Real-time institutional liquidity, non-repainting signals, and SMC execution.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+        <a href="#indicators" class="btn-primary text-base px-8 py-4 uppercase font-bold tracking-wider">
+          Explore Indicators ➔
+        </a>
+        <a href="#consultation-booking" class="btn-secondary text-base px-8 py-4 font-semibold">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Book 1-on-1 Consultation
+        </a>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="glass-panel p-4 rounded-xl text-center border border-white/5">
+          <div class="text-3xl font-extrabold text-emerald-400 font-mono">87.8%</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1 font-semibold">Win-Rate on Gold/NAS100</div>
+        </div>
+        <div class="glass-panel p-4 rounded-xl text-center border border-white/5">
+          <div class="text-3xl font-extrabold text-cyan-400 font-mono">1,850+</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1 font-semibold">Active Traders</div>
+        </div>
+        <div class="glass-panel p-4 rounded-xl text-center border border-white/5">
+          <div class="text-3xl font-extrabold text-purple-400 font-mono">100%</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1 font-semibold">Non-Repainting</div>
+        </div>
+        <div class="glass-panel p-4 rounded-xl text-center border border-white/5">
+          <div class="text-3xl font-extrabold text-[#00b67a] font-mono">4.9 / 5</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1 font-semibold">Trustpilot Rating</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Official TradingView Real-Time Chart Integration (XAUUSD & NAS100) -->
+    <div class="mt-16 max-w-6xl mx-auto">
+      <div class="glass-panel p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-2xl relative overflow-hidden">
+        
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/80 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+            <div>
+              <span id="active-chart-asset-label" class="text-sm font-bold text-white font-mono uppercase">GOLD (XAUUSD) - 15M REAL-TIME CHART</span>
+              <span class="text-xs text-slate-400 block">Connected directly to TradingView Financial Data Feed</span>
+            </div>
+          </div>
+
+          <!-- Symbol Switchers (XAUUSD, NAS100, US30, EURUSD) -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+            <button id="btn-chart-gold" class="symbol-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-slate-950 transition-all">
+              🥇 GOLD (XAUUSD)
+            </button>
+            <button id="btn-chart-nas100" class="symbol-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition-all">
+              📈 NAS100 (NASDAQ)
+            </button>
+            <button id="btn-chart-us30" class="symbol-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition-all">
+              🏛️ US30 (DOW)
+            </button>
+            <button id="btn-chart-eurusd" class="symbol-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition-all">
+              💱 EUR/USD
+            </button>
+          </div>
+        </div>
+
+        <!-- Embedded Live TradingView Interactive Chart Container -->
+        <div class="h-[520px] w-full relative rounded-xl overflow-hidden bg-[#070c18] border border-slate-800">
+          <div id="tradingview_chart_container" class="w-full h-full"></div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between text-xs text-slate-400 font-mono gap-2">
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-cyan-400 rounded-sm"></span> ALPHA NODE ORDERFLOW Compatible</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-emerald-400 rounded-sm"></span> ALPHA NODE SNIPER ENTRY Compatible</span>
+          </div>
+          <span class="text-emerald-400 font-semibold flex items-center gap-1">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14h2v2h-2v-2zm0-10h2v8h-2V6z"/></svg>
+            Official TradingView Chart Feed
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Indicators Showcase Section -->
+  <section id="indicators" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative border-t border-slate-800/80">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="badge-green text-xs font-bold mb-3">FLAGSHIP ALGORITHMS</span>
+      <h2 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight font-mono">
+        ALPHA NODE TRADING <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">INDICATOR SUITE</span>
+      </h2>
+      
+      <!-- 50% Discount & 3-Day Free Trial Notice -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <span class="bg-rose-500/20 text-rose-400 border border-rose-500/40 text-xs font-mono font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+          🔥 SPECIAL 50% OFF PROMO ACTIVE
+        </span>
+        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-mono font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+          🎁 3 DAYS FREE TRIAL INCLUDED
+        </span>
+      </div>
+
+      <p class="text-slate-400 mt-3 text-sm sm:text-base">
+        Monthly Access: <span class="line-through text-slate-500 font-mono font-bold">$79.99/mo</span> &rarr; Now <span class="text-emerald-400 font-bold font-mono">$39.99/mo</span> (50% OFF) with 3-Day Free Trial. Or unlock Permanent VIP Lifetime Access for <span class="text-amber-300 font-bold font-mono">$1,000</span>!
+      </p>
+
+      <!-- Plan Duration Switcher -->
+      <div class="mt-8 inline-flex items-center p-1.5 bg-slate-900/90 rounded-2xl border border-slate-800 shadow-xl">
+        <button id="plan-monthly-btn" class="px-5 py-2.5 rounded-xl text-xs font-mono font-bold bg-emerald-500 text-slate-950 transition-all shadow-md">
+          Monthly Plan (<span class="line-through text-slate-700">$79.99</span> $39.99/mo)
+        </button>
+        <button id="plan-lifetime-btn" class="px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-slate-400 transition-all">
+          💎 VIP Lifetime Access ($1,000)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Indicators Grid (Populated via js/indicators.js) -->
+    <div id="indicators-grid" class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <!-- Dynamic indicator cards rendered here -->
+    </div>
+  </section>
+
+  <!-- Trustpilot Verified Customer Reviews Section -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Trustpilot Header Banner -->
+      <div class="glass-panel p-8 rounded-3xl border border-[#00b67a]/30 mb-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl bg-gradient-to-r from-slate-950 via-[#061912] to-slate-950">
+        <div class="flex items-center gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-[#00b67a] flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-[#00b67a]/30">
+            ★
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-2xl font-black text-white font-mono">Trustpilot</span>
+              <span class="bg-[#00b67a]/20 text-[#00b67a] text-xs font-bold px-2 py-0.5 rounded border border-[#00b67a]/40 uppercase">Verified Business</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex gap-1 text-amber-300">
+                <span class="trustpilot-star-box">★</span>
+                <span class="trustpilot-star-box">★</span>
+                <span class="trustpilot-star-box">★</span>
+                <span class="trustpilot-star-box">★</span>
+                <span class="trustpilot-star-box">★</span>
+              </div>
+              <span class="text-lg font-bold text-white font-mono">4.9 / 5.0</span>
+              <span class="text-slate-400 text-xs">(Based on 280+ Verified Trader Reviews)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#indicators" class="btn-primary text-xs py-3 px-5 font-bold uppercase tracking-wider">
+            Get Verified Access ➔
+          </a>
+        </div>
+      </div>
+
+      <!-- Trustpilot Reviews Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="trustpilot-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex gap-1">
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+              </div>
+              <span class="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+
+            <h4 class="text-base font-bold text-white mb-2">Passed my 100K FTMO funded account in 12 days on NAS100!</h4>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              "The <strong class="text-white">ALPHA NODE TRADING ORDERFLOW</strong> is by far the cleanest institutional indicator I have ever tested on TradingView. It accurately maps fair value gaps and liquidity sweeps on NASDAQ and US30 before major NY session moves. 100% non-repainting. Worth every dollar."
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">DR</div>
+            <div>
+              <div class="text-xs font-bold text-white">David Reynolds</div>
+              <div class="text-[10px] text-slate-400">Funded Prop Trader • United Kingdom</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="trustpilot-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex gap-1">
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+              </div>
+              <span class="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+
+            <h4 class="text-base font-bold text-white mb-2">Sniper entries on Gold (XAUUSD) are phenomenal</h4>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              "I bought <strong class="text-white">ALPHA NODE TRADING SNIPER ENTRY</strong> for Gold scalping on the 5m and 15m timeframes. The dynamic risk-reward ratio gives you exact stop-loss and TP1, TP2, TP3 targets. My win-rate jumped from 45% to over 85% this month alone."
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs">KM</div>
+            <div>
+              <div class="text-xs font-bold text-white">Kasun Mendis</div>
+              <div class="text-[10px] text-slate-400">Forex &amp; Gold Scalper • Sri Lanka / UAE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="trustpilot-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex gap-1">
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+                <span class="trustpilot-star-box w-5 h-5 text-xs">★</span>
+              </div>
+              <span class="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+
+            <h4 class="text-base font-bold text-white mb-2">1-on-1 Consultation &amp; Support is 10/10</h4>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              "Booked a consultation session via their booking form. The Alpha Node Trading strategist walked me through setting up both algorithms on TradingView and connecting alerts to Telegram. Within minutes I was ready. Exceptional software and service."
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-xs">ML</div>
+            <div>
+              <div class="text-xs font-bold text-white">Michael Larson</div>
+              <div class="text-[10px] text-slate-400">Institutional Day Trader • USA</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="badge-cyan text-xs font-bold mb-3">WHO WE ARE</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-6">
+          PIONEERING ALGORITHMIC EXCELLENCE IN <span class="text-emerald-400">FINANCIAL MARKETS</span>
+        </h2>
+        <p class="text-slate-300 text-base leading-relaxed mb-4">
+          At <strong class="text-white">ALPHA NODE TRADING</strong>, we bridge the gap between retail traders and institutional algorithmic market makers. Our algorithms are crafted from over 8+ years of proprietary order flow, market structure modeling, and quantitative backtesting.
+        </p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+          Unlike ordinary lagging indicators, our suite analyzes real-time liquidity pools, fair value gap imbalances, and institutional footprints on TradingView to deliver zero-lag, non-repainting actionable execution zones.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 font-bold">01</div>
+            <div>
+              <h4 class="text-white font-bold text-base">Zero Repaint Guarantee</h4>
+              <p class="text-slate-400 text-xs mt-0.5">Once a candle closes, the signal is permanently fixed. What you backtest is what you trade.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-400 font-bold">02</div>
+            <div>
+              <h4 class="text-white font-bold text-base">Optimized for Gold, Indices &amp; Forex</h4>
+              <p class="text-slate-400 text-xs mt-0.5">Engineered specifically for high-volatility pairs: Gold (XAUUSD), Nasdaq (NAS100), US30, and EUR/USD.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center shrink-0 text-purple-400 font-bold">03</div>
+            <div>
+              <h4 class="text-white font-bold text-base">Private Mentorship &amp; Community</h4>
+              <p class="text-slate-400 text-xs mt-0.5">Get direct onboarding calls, daily market markups, and strategy guidance in our private lounge.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Graphic Card -->
+      <div class="glass-panel p-8 rounded-3xl border border-slate-800 relative overflow-hidden">
+        <div class="space-y-6">
+          <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+            <span class="text-xs font-mono text-slate-400 uppercase">Institutional Footprint Analysis</span>
+            <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">STATUS: LIVE</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Orderflow Imbalance Detection</span>
+              <span class="text-white font-mono font-bold">99.4% Accuracy</span>
+            </div>
+            <div class="w-full bg-slate-900 rounded-full h-2">
+              <div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-2 rounded-full" style="width: 96%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Sniper Risk-to-Reward Ratio</span>
+              <span class="text-emerald-400 font-mono font-bold">Avg 1 : 3.4 R:R</span>
+            </div>
+            <div class="w-full bg-slate-900 rounded-full h-2">
+              <div class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-2 rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-900/90 rounded-xl border border-slate-800 text-xs text-slate-300 font-mono space-y-1">
+            <div class="text-emerald-400 font-bold">SYSTEM METRIC REPORT:</div>
+            <div>• Supported Platforms: TradingView (Pine v5), MT4, MT5 Bridge</div>
+            <div>• Average Signals Per Day: 6 - 12 High Probability Confluences</div>
+            <div>• Risk Management: Auto Dynamic ATR Stop Loss &amp; 3x TP Levels</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Services Section with Highlighted Slogan on Top -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    
+    <!-- Highlighted Brand Slogan Banner Above Capabilities -->
+    <div class="text-center max-w-4xl mx-auto mb-14">
+      <div class="inline-block p-[2px] rounded-3xl bg-gradient-to-r from-emerald-500 via-cyan-400 to-indigo-500 shadow-2xl shadow-emerald-950/70 hover:scale-[1.01] transition-transform duration-300">
+        <div class="bg-[#070d1a]/95 backdrop-blur-2xl px-6 sm:px-10 py-7 rounded-[22px] border border-white/10 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[11px] font-mono font-bold text-emerald-400 mb-3 uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            ALPHA NODE CORE SLOGAN &amp; PHILOSOPHY
+          </div>
+          <h3 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight font-mono leading-tight">
+            “<span class="bg-gradient-to-r from-emerald-400 via-cyan-300 to-teal-300 bg-clip-text text-transparent">Precision in microstructure,</span> Delta is the truth.”
+          </h3>
+          <p class="text-slate-400 text-xs sm:text-sm font-mono mt-3">
+            — Engineered for High-Conviction Institutional Execution by Alpha Node Trading
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="badge-cyan text-xs font-bold mb-3">OUR CAPABILITIES</span>
+      <h2 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight font-mono">
+        COMPREHENSIVE TRADING <span class="text-cyan-400">SOLUTIONS</span>
+      </h2>
+      <p class="text-slate-400 mt-4 text-sm sm:text-base">
+        From proprietary indicator software to 1-on-1 institutional mentorship.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Proprietary TradingView Indicators</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Instant invite-only script access to <strong class="text-white">ALPHA NODE TRADING ORDERFLOW</strong> &amp; <strong class="text-white">SNIPER ENTRY</strong>.
+        </p>
+        <a href="#indicators" class="text-emerald-400 text-xs font-mono font-bold hover:underline">Learn more ➔</a>
+      </div>
+
+      <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">1-on-1 Strategy Mentorship</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Book a private consultation with our quantitative analysts to master SMC, liquidity analysis, and disciplined risk psychology.
+        </p>
+        <a href="#consultation-booking" class="text-cyan-400 text-xs font-mono font-bold hover:underline">Book Consultation ➔</a>
+      </div>
+
+      <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-purple-500/40 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">VIP Signals &amp; Market Markups</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Daily live trade breakdowns on Gold (XAUUSD), Nasdaq, and Forex majors delivered directly to our members-only Telegram channel.
+        </p>
+        <a href="#contact" class="text-purple-400 text-xs font-mono font-bold hover:underline">Join Telegram Community ➔</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Consultation & Google Form-Style Booking Section -->
+  <section id="consultation-booking" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    <div class="max-w-4xl mx-auto">
+      
+      <div class="text-center mb-12">
+        <span class="badge-cyan text-xs font-bold mb-3">SCHEDULE &amp; CONSULTATION</span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight font-mono">
+          BOOK A 1-ON-1 <span class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">TRADING CONSULTATION</span>
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Fill out this booking form to schedule a live indicator walkthrough, trading portfolio review, or 1-on-1 strategy session with the Alpha Node Trading team.
+        </p>
+      </div>
+
+      <!-- Google Form-Style Interactive Card -->
+      <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-cyan-500/30 shadow-2xl relative">
+        <div class="absolute -top-3 left-8 bg-cyan-500 text-slate-950 font-mono font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+          📋 Consultation &amp; Onboarding Request
+        </div>
+
+        <form id="consultation-booking-form" class="space-y-6">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Your Full Name *</label>
+              <input type="text" id="book-name" required placeholder="e.g. Alex Fernando" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Email Address *</label>
+              <input type="email" id="book-email" required placeholder="alex@gmail.com" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Telegram Username or WhatsApp *</label>
+              <input type="text" id="book-phone-tg" required placeholder="@alpha_trader / +94..." class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Consultation Topic *</label>
+              <select id="book-topic" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                <option value="ALPHA NODE TRADING ORDERFLOW - Setup &amp; Demo">ALPHA NODE TRADING ORDERFLOW - Setup &amp; Demo</option>
+                <option value="ALPHA NODE TRADING SNIPER ENTRY - Walkthrough">ALPHA NODE TRADING SNIPER ENTRY - Walkthrough</option>
+                <option value="Both Indicators Bundle &amp; VIP Access">Both Indicators Bundle &amp; VIP Access</option>
+                <option value="Gold (XAUUSD) &amp; NAS100 Scalping Mentorship">Gold (XAUUSD) &amp; NAS100 Scalping Mentorship</option>
+                <option value="Custom TradingView PineScript Coding">Custom TradingView PineScript Coding</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-6">
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Experience Level</label>
+              <select id="book-experience" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                <option value="Beginner (< 1 year)">Beginner (&lt; 1 year)</option>
+                <option value="Intermediate (1 - 3 years)" selected>Intermediate (1 - 3 years)</option>
+                <option value="Advanced / Funded Trader (3+ years)">Advanced / Funded Trader (3+ years)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Preferred Date</label>
+              <input type="date" id="book-date" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Preferred Time</label>
+              <select id="book-time" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                <option value="Morning (09:00 - 12:00)">Morning (09:00 - 12:00)</option>
+                <option value="Afternoon (13:00 - 17:00)" selected>Afternoon (13:00 - 17:00)</option>
+                <option value="Evening (18:00 - 22:00)">Evening (18:00 - 22:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 font-bold mb-2">Specific Questions or Trading Goals</label>
+            <textarea id="book-notes" rows="3" placeholder="Tell us about the markets you trade (Gold, NAS100, US30, Forex) and what you want to achieve..." class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button type="submit" class="btn-cyan w-full sm:w-auto px-8 py-3.5 uppercase font-bold text-sm tracking-wider">
+              Submit Booking Request ➔
+            </button>
+            <span class="text-xs text-slate-400 font-mono">
+              🔒 Instant backend confirmation &amp; Telegram notification
+            </span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Community Section -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div>
+        <span class="badge-green text-xs font-bold mb-3">GET IN TOUCH</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-6">
+          CONNECT WITH <span class="text-emerald-400">ALPHA NODE TRADING</span>
+        </h2>
+        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+          Have inquiries regarding custom indicator licensing, institutional integrations, or VIP access? Reach out directly to our team via Telegram, Discord, or the message form.
+        </p>
+
+        <div class="space-y-4 mb-8">
+          <a href="https://t.me/" target="_blank" class="flex items-center gap-4 p-4 glass-panel rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">Official Telegram Channel</div>
+              <div class="text-cyan-400 text-xs font-mono">t.me/alphanodetrading</div>
+            </div>
+          </a>
+
+          <a href="#" class="flex items-center gap-4 p-4 glass-panel rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">Support &amp; Inquiries</div>
+              <div class="text-emerald-400 text-xs font-mono">support@alphanodetrading.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Message Form -->
+      <div class="glass-panel p-8 rounded-3xl border border-slate-800">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4">Send a Direct Message</h3>
+        <form id="direct-contact-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Your Name</label>
+            <input type="text" id="contact-name" required placeholder="Name" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Email</label>
+            <input type="email" id="contact-email" required placeholder="name@email.com" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Subject</label>
+            <input type="text" id="contact-subject" placeholder="Indicator Inquiry / Support" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+            <textarea id="contact-message" rows="3" required placeholder="How can we assist your trading journey?" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center text-sm py-3 font-bold uppercase font-mono">
+            Send Message ➔
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+    <div class="text-center mb-12">
+      <span class="badge-green text-xs font-bold mb-2">COMMON QUESTIONS</span>
+      <h2 class="text-3xl font-extrabold text-white uppercase font-mono">FREQUENTLY ASKED QUESTIONS</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="faq-item glass-panel p-5 rounded-2xl border border-slate-800 cursor-pointer">
+        <div class="faq-question flex justify-between items-center text-base font-bold text-white">
+          <span>Do these indicators repaint on TradingView?</span>
+          <span class="faq-icon text-emerald-400 transition-transform">▼</span>
+        </div>
+        <div class="faq-answer hidden mt-3 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+          No! Both <strong class="text-white">ALPHA NODE TRADING ORDERFLOW</strong> and <strong class="text-white">ALPHA NODE TRADING SNIPER ENTRY</strong> are 100% non-repainting. Once the current candle closes, signals and liquidity zones are locked permanently.
+        </div>
+      </div>
+
+      <div class="faq-item glass-panel p-5 rounded-2xl border border-slate-800 cursor-pointer">
+        <div class="faq-question flex justify-between items-center text-base font-bold text-white">
+          <span>Which markets are best for these algorithms?</span>
+          <span class="faq-icon text-emerald-400 transition-transform">▼</span>
+        </div>
+        <div class="faq-answer hidden mt-3 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+          They are highly optimized for <strong class="text-amber-300">Gold (XAUUSD)</strong>, <strong class="text-cyan-300">Nasdaq 100 (NAS100)</strong>, <strong class="text-white">US30 (Dow Jones)</strong>, and Major Forex pairs (EUR/USD, GBP/USD).
+        </div>
+      </div>
+
+      <div class="faq-item glass-panel p-5 rounded-2xl border border-slate-800 cursor-pointer">
+        <div class="faq-question flex justify-between items-center text-base font-bold text-white">
+          <span>How do I get access after purchasing?</span>
+          <span class="faq-icon text-emerald-400 transition-transform">▼</span>
+        </div>
+        <div class="faq-answer hidden mt-3 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+          Upon checkout, simply enter your TradingView username. Access is granted to your TradingView account under "Invite-Only Scripts" and your license key + PineScript source file are instantly available in your User Dashboard.
+        </div>
+      </div>
+
+      <div class="faq-item glass-panel p-5 rounded-2xl border border-slate-800 cursor-pointer">
+        <div class="faq-question flex justify-between items-center text-base font-bold text-white">
+          <span>Do I need a paid TradingView subscription?</span>
+          <span class="faq-icon text-emerald-400 transition-transform">▼</span>
+        </div>
+        <div class="faq-answer hidden mt-3 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+          No. All Alpha Node Trading scripts work on the 100% FREE basic version of TradingView, as well as Essential, Plus, and Premium plans.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#03060c] py-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <img src="/static/logo.jpeg" alt="Alpha Node Logo" class="w-9 h-9 rounded-lg object-cover border border-emerald-400/40" />
+        <div>
+          <span class="text-white font-bold font-mono tracking-wider">ALPHA NODE TRADING</span>
+          <p class="text-slate-500 text-[11px]">© 2026 ALPHA NODE TRADING. All Rights Reserved.</p>
+        </div>
+      </div>
+
+
+      <div class="flex gap-6 text-slate-400">
+        <a href="#home" class="hover:text-emerald-400">Home</a>
+        <a href="#indicators" class="hover:text-emerald-400">Indicators</a>
+        <a href="#reviews" class="hover:text-emerald-400">Trustpilot Reviews</a>
+        <a href="#consultation-booking" class="hover:text-emerald-400">Book Consultation</a>
+        <a href="#contact" class="hover:text-emerald-400">Contact</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-6 border-t border-slate-900 text-slate-600 text-[10px] text-center">
+      Disclaimer: Financial trading in Gold, Indices, and Forex carries substantial risk and is not suitable for every investor. Indicators are algorithmic execution tools and not financial advice.
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Google / User Login Modal -->
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center mx-auto mb-3 font-mono font-black text-slate-950 text-xl">AN</div>
+        <h3 class="text-xl font-black text-white uppercase font-mono">Sign In to Alpha Node</h3>
+        <p class="text-xs text-slate-400 mt-1">Access your purchased indicators, license keys &amp; downloads</p>
+      </div>
+
+      <!-- Google Sign In Button -->
+      <button id="btn-google-signin" class="w-full flex items-center justify-center gap-3 bg-white text-slate-900 font-bold py-3 px-4 rounded-xl hover:bg-slate-100 transition-all shadow-md mb-4 text-sm">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="flex items-center my-4">
+        <div class="grow border-t border-slate-800"></div>
+        <span class="px-3 text-slate-500 text-xs uppercase font-mono">or email login</span>
+        <div class="grow border-t border-slate-800"></div>
+      </div>
+
+      <form id="email-login-form" class="space-y-3">
+        <input type="email" id="login-email" required placeholder="Enter your email" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+        <button type="submit" class="btn-primary w-full justify-center text-xs py-2.5 uppercase font-mono font-bold">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Indicator Checkout Modal with Binance Payment & Slip Upload -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <button onclick="closeCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+
+      <div class="mb-5">
+        <span class="badge-green text-xs font-mono font-bold">INSTANT ACTIVATION</span>
+        <h3 id="checkout-indicator-title" class="text-xl font-black text-white uppercase font-mono mt-1">Indicator</h3>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="checkout-price-display" class="flex items-baseline gap-2"></span>
+          <span id="checkout-plan-display" class="text-xs text-slate-400 font-mono">MONTHLY LICENSE</span>
+        </div>
+      </div>
+
+      <form id="checkout-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 font-bold mb-1">Your Email Address (For Activation Email) *</label>
+          <input type="email" id="checkout-email" required placeholder="name@gmail.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 font-mono" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-300 font-bold mb-1">TradingView Username (To Grant Access) *</label>
+          <input type="text" id="checkout-tv-username" required placeholder="e.g. SatoshiTrader_TV" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 font-mono" />
+          <p class="text-[11px] text-slate-400 mt-0.5">Invite-only script access will be unlocked for this TradingView account.</p>
+        </div>
+
+        <!-- Binance Payment & Slip Upload Box -->
+        <div id="binance-payment-details-box" class="bg-slate-950/95 border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xl shadow-amber-950/30">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center font-mono">B</span>
+              <span class="text-sm font-bold text-amber-300 font-mono uppercase">Official Payment Methods</span>
+            </div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              VERIFIED MERCHANT
+            </span>
+          </div>
+
+          <!-- Method 1: Binance Pay / UID -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-amber-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amber-400 flex items-center gap-1.5 uppercase">
+                <span>🟡 OPTION 1: BINANCE PAY / UID</span>
+              </span>
+              <button type="button" onclick="copyToClipboard('539750156', 'Binance UID')" class="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-mono font-bold rounded-lg transition-all shadow">
+                Copy UID
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono bg-slate-950/80 p-2 rounded-lg border border-slate-800">
+              <div class="text-slate-300">Binance UID: <strong class="text-white text-sm font-bold ml-1">539750156</strong></div>
+              <div class="text-slate-400 mt-1 sm:mt-0">Account Name: <span class="text-amber-300 font-bold">TRADE WITH MR SADU</span></div>
+            </div>
+          </div>
+
+          <!-- Method 2: USDT (BEP20 Network) -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-emerald-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1.5 uppercase">
+                <span>🟢 OPTION 2: USDT (BEP20 - BNB SMART CHAIN)</span>
+              </span>
+              <button type="button" onclick="copyToClipboard('0xe8f912d3eb914dcdeca99d2fa5d43f22ed751405', 'BEP20 Wallet Address')" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-mono font-bold rounded-lg transition-all shadow">
+                Copy Address
+              </button>
+            </div>
+            <div class="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 font-mono text-xs">
+              <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                <span>Network: <strong class="text-emerald-300 font-bold">BEP20 (BNB Smart Chain)</strong></span>
+                <span class="text-[10px] text-amber-300">USDT / BNB Compatible</span>
+              </div>
+              <div class="text-emerald-300 font-bold text-xs break-all bg-slate-900 p-1.5 rounded border border-slate-800 select-all">
+                0xe8f912d3eb914dcdeca99d2fa5d43f22ed751405
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Slip Upload (Screenshot or PDF) -->
+          <div class="pt-1">
+            <label class="block text-xs font-mono text-slate-300 font-bold mb-1.5 flex items-center justify-between">
+              <span>Upload Payment Slip (Screenshot or PDF) *</span>
+              <span class="text-[10px] text-amber-400 font-normal">Required for instant verification</span>
+            </label>
+            <input type="file" id="checkout-slip-file" accept="image/*,application/pdf" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-mono file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer bg-slate-900 border border-slate-800 rounded-xl p-1" />
+            <div id="slip-upload-preview" class="mt-2"></div>
+          </div>
+
+          <!-- Transaction ID / TxID -->
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">Binance Order ID or TxID (Optional)</label>
+            <input type="text" id="checkout-txid" placeholder="e.g. 293847291038 or TxHash" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 font-mono" />
+          </div>
+        </div>
+
+
+        <button type="submit" id="checkout-submit-btn" class="btn-primary w-full justify-center text-sm py-3.5 font-bold uppercase tracking-wider mt-4 shadow-lg shadow-emerald-500/20">
+          Submit Payment Slip for Verification ➔
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pending Verification Waiting Modal -->
+  <div id="pending-verification-modal" class="modal-backdrop">
+    <div class="modal-container text-center">
+      <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center mx-auto mb-4 text-amber-400">
+        <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </div>
+
+      <h3 class="text-2xl font-black text-white uppercase font-mono">PAYMENT SLIP RECEIVED!</h3>
+      <p class="text-xs text-amber-300 font-mono mt-1 font-bold">Status: Waiting for Admin Verification &amp; Approval</p>
+
+      <div class="my-6 p-5 bg-slate-900/90 rounded-2xl border border-amber-500/30 text-left font-mono space-y-2 text-xs">
+        <div><span class="text-slate-400">Indicator:</span> <span id="pending-indicator-name" class="text-white font-bold">ALPHA NODE TRADING ORDERFLOW</span></div>
+        <div><span class="text-slate-400">TradingView Account:</span> <span id="pending-tv-user" class="text-cyan-400">User</span></div>
+        <div><span class="text-slate-400">Notification Email:</span> <span id="pending-email" class="text-emerald-400">user@email.com</span></div>
+        <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+          🔒 Your Binance payment slip is currently under review by the Alpha Node Trading team. Once approved (usually within 15–30 minutes), your TradingView invite-only access will be unlocked and a confirmation email with setup instructions will be sent to your email!
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="openAdminPortal(); closePendingModal();" class="btn-cyan w-1/2 justify-center text-xs py-3 font-bold font-mono">
+          ⚡ Admin Review Portal
+        </button>
+        <button onclick="closePendingModal()" class="btn-secondary w-1/2 justify-center text-xs py-3 font-bold font-mono">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Verification & Approval Portal Modal -->
+  <div id="admin-approval-modal" class="modal-backdrop">
+    <div class="modal-container max-w-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black font-mono text-sm">
+            ⚡
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-white uppercase font-mono">Admin Order &amp; Slip Review Portal</h3>
+            <span class="text-xs text-slate-400 font-mono">Verify Binance payment slips &amp; dispatch activation emails</span>
+          </div>
+        </div>
+        <button onclick="closeAdminPortal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <div id="admin-orders-list" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically via indicators.js (openAdminPortal) -->
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-800 mt-6 text-xs font-mono">
+        <span class="text-slate-400">⚡ Approving an order immediately sends the confirmation email to the user.</span>
+        <button onclick="closeAdminPortal()" class="btn-secondary text-xs py-2 px-4 font-mono">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activation Success Modal -->
+  <div id="activation-success-modal" class="modal-backdrop">
+    <div class="modal-container text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center mx-auto mb-4 text-emerald-400">
+        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <h3 class="text-2xl font-black text-white uppercase font-mono">ACTIVATION SUCCESSFUL!</h3>
+      <p class="text-xs text-slate-300 mt-1">Your TradingView access is ready to launch.</p>
+
+      <div class="my-6 p-4 bg-slate-900/90 rounded-2xl border border-emerald-500/30 text-left font-mono space-y-2 text-xs">
+        <div><span class="text-slate-400">Indicator:</span> <span id="success-indicator-name" class="text-emerald-400 font-bold">ALPHA NODE TRADING ORDERFLOW</span></div>
+        <div><span class="text-slate-400">TradingView Account:</span> <span id="success-tv-user" class="text-cyan-400">User</span></div>
+        <div><span class="text-slate-400">License Key:</span> <span id="success-license-key" class="text-white font-bold">ANT-9921-2026</span></div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="downloadPineScript('ALPHA_NODE')" class="btn-cyan w-1/2 justify-center text-xs py-3 font-bold">
+          ⬇ Download Script
+        </button>
+        <button onclick="closeSuccessModal()" class="btn-secondary w-1/2 justify-center text-xs py-3 font-bold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmed Modal -->
+  <div id="booking-confirmed-modal" class="modal-backdrop">
+    <div class="modal-container text-center">
+      <div class="w-16 h-16 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center mx-auto mb-4 text-cyan-400">
+        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </div>
+
+      <h3 class="text-2xl font-black text-white uppercase font-mono">CONSULTATION BOOKED!</h3>
+      <p class="text-xs text-slate-300 mt-1">Our trading strategist will connect with you on Telegram / Email shortly.</p>
+
+      <div id="booking-confirmed-details" class="my-6 text-left"></div>
+
+      <button onclick="closeBookingModal()" class="btn-primary w-full justify-center text-xs py-3 font-bold uppercase font-mono">
+        Got it, Thank You!
+      </button>
+    </div>
+  </div>
+
+  <!-- User Dashboard Modal -->
+  <div id="user-dashboard-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <button onclick="closeDashboardModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+
+      <div class="flex items-center gap-4 pb-6 border-b border-slate-800">
+        <img id="dash-user-pic" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="w-14 h-14 rounded-2xl border-2 border-emerald-400 object-cover" alt="User Avatar" />
+        <div>
+          <div id="dash-user-name" class="text-lg font-bold text-white">Trader</div>
+          <div id="dash-user-email" class="text-xs text-slate-400 font-mono">trader@alphanode.com</div>
+          <div class="badge-green text-[10px] mt-1 font-mono">VIP MEMBER</div>
+        </div>
+      </div>
+
+      <div class="my-6">
+        <h4 class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-3">Your Active Indicator Licenses</h4>
+        <div id="dash-licenses-list" class="space-y-3">
+          <!-- Populated dynamically via js/auth.js -->
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+        <button onclick="logoutUser()" class="text-rose-400 hover:text-rose-300 text-xs font-mono font-bold">
+          ← Sign Out
+        </button>
+        <button onclick="closeDashboardModal()" class="btn-secondary text-xs py-2 px-4">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/chart.js"></script>
+  <script src="/static/js/indicators.js"></script>
+  <script src="/static/js/booking.js"></script>
+  <script src="/static/js/auth.js"></script>
+
+</body>
+</html>
+
